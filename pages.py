@@ -1,0 +1,200 @@
+# ---------- OVERVIEW ----------
+page("index.html","Overview",f'''
+<section class="hero"><div><span class="pill">CS 350 · Intro to HCI</span><span class="pill">Fall 2026</span>
+<h1>UE Connect</h1><p style="font-size:22px"><b>Changing lives, one connection at a time.</b></p>
+<p>A lightweight campus app that turns "I wish I had someone to go with" into a plan, a place and a few new people.</p>
+<p style="margin-top:16px">Hriddhan (Ray) Gupta · Adilet Sharshekeev · Bakhrom Nasurullaev<br>University of Evansville</p></div>
+<img src="assets/final1.jpg" alt="UE Connect screens: sign-in, profile setup, home feed, activity details and create activity"></section>
+<h2>Summary</h2>
+<p>University of Evansville students living on campus say they are fairly connected, yet more than three quarters wanted someone to join them for casual hanging out. The problem is not a lack of friends; it is the effort and awkwardness of finding someone free right now. Today that happens through direct texts, group chats and Instagram, which work well for people you already know and poorly for everyone else.</p>
+<p>Our solution, UE Connect, is a UE-only mobile web app built around one loop: post or join an activity, then meet in person. Students browse activities and people on an Explore tab, see who is hosting and what to expect, join in a tap, and post their own activity with a time, place and number of open spots. Privacy controls and a Public Safety reporting page are built in, and the app deliberately stays small so people spend their time at the activity, not in the app.</p>
+<p>We researched with a 30-student survey, wrote six tasks and sketched three directions, built a paper prototype, ran a heuristic evaluation and two rounds of usability testing, and refined the design in Figma. Ray led interest circles and safety, Adilet the Home/Explore structure and people search, and Bakhrom the activity-creation flow; all three built, tested and wrote together.</p>
+<div class="toc">
+<a href="research.html"><b>1 · Problem &amp; Research</b><span>Why it matters for digital wellbeing, survey of 30 students, three themes</span></a>
+<a href="design.html"><b>2 · Design Exploration</b><span>Six tasks, three starting directions, two chosen tasks, storyboards</span></a>
+<a href="prototyping.html"><b>3 · Prototyping &amp; Iteration</b><span>Paper prototype, heuristic evaluation, two test rounds, five changes</span></a>
+<a href="final.html"><b>4 · Final Design</b><span>Interactive Figma prototype, walkthrough video, annotated screens</span></a>
+<a href="reflection.html"><b>5 · Reflection</b><span>Team reflection and one reflection per member</span></a>
+<a href="team.html"><b>6 · Team</b><span>Who we are, roles and our AI use statement</span></a></div>
+''')
+
+# ---------- RESEARCH ----------
+page("research.html","Problem & Research",f'''
+<h1 class="pg">Problem &amp; Research</h1><p class="lead">Students are not short of friends. They are short of an easy way to find someone available right now.</p>
+<h2>The problem and why it matters for digital wellbeing</h2>
+<p>Our users are University of Evansville undergraduates who live on campus, including freshmen, transfers and international students who are still building a circle, and upperclassmen whose circle is established but busy. Residence life, student organizations and administrators care about the same outcome: students who feel they belong.</p>
+<p>For digital wellbeing the question is what technology should do here. Most social apps are designed to keep you scrolling. We want the opposite: a tool that gets a student off the screen and into a real, low-pressure, face-to-face activity as quickly as possible, and that respects privacy, safety and attention along the way.</p>
+<h3>Positive aspects of existing practice we want to keep</h3>
+<div class="grid g3">
+<div class="card"><b>Direct texting works.</b><br>It was the most common way students reach people they know. UE Connect should hand people off to a conversation, not replace it.</div>
+<div class="card"><b>Existing circles are strong.</b><br>Over 95% described their social engagement as moderate to very established. We support friends rather than treat them as a problem.</div>
+<div class="card"><b>Familiar channels.</b><br>Group chats and Snapchat are common, and Instagram was selected by 31.8%. These are where invitations already live, so our flow stays short and simple.</div></div>
+<h2>Research participants and methods</h2>
+<div class="grid g3">
+<div class="card"><div class="stat">30<small>UE students surveyed</small></div></div>
+<div class="card"><div class="stat">5–8 min<small>anonymous online survey</small></div></div>
+<div class="card"><div class="stat">QR code<small>shared on campus to reach residents</small></div></div></div>
+<p style="margin-top:14px">We wrote a research plan first (what we needed to learn, who to ask, how to keep it anonymous), then ran a survey on social engagement, how students currently arrange activities, comfort with unfamiliar peers, what they want to know before joining, and what would put them off an app. We then worked through a task analysis of how students find activity partners today.</p>
+<h2>Findings</h2>
+<div class="grid g4">
+<div class="card"><div class="stat">95%+</div><small>rate their social engagement moderate to very established</small></div>
+<div class="card"><div class="stat">77%+</div><small>wanted someone to join them for casual hanging out</small></div>
+<div class="card"><div class="stat">31.8%</div><small>use Instagram to arrange things; direct texting is most common</small></div>
+<div class="card"><div class="stat">Moderate</div><small>comfort with unfamiliar peers</small></div></div>
+<p style="margin-top:14px">Students also told us what they want to see before joining (the activity, the organizer's name, shared interests and mutual connections), that personal safety is a concern, that complicated interfaces and unwanted notifications would make them quit, and that they would avoid an app if too few others used it.</p>
+<h2>Three themes that shaped the tasks we chose</h2>
+<div class="grid g3">
+<div class="card"><h3><span class="num">1</span>Availability is not friendship</h3><p>Established connections do not remove the problem of finding someone free today. So the design starts from <i>what is happening and who is open</i>, not from building a friend list. <b>Tasks:</b> find and connect (Task 1), post or join an activity (Task 4).</p></div>
+<div class="card"><h3><span class="num">2</span>Trust and information drive willingness</h3><p>Students will meet an unfamiliar peer only if they can see who is hosting, what it is and who else is going, and if safety tools exist. <b>Tasks:</b> activity and organizer details, UE-only sign-in, privacy and safety.</p></div>
+<div class="card"><h3><span class="num">3</span>Simple, and busy enough</h3><p>Complexity and empty feeds both make students leave. The interface has to be small, notifications light, and the first screen useful even before many people join. <b>Tasks:</b> chat kept simple; a tight Explore feed.</p></div></div>
+<h2>Selected evidence</h2>
+<div class="grid g2">
+<blockquote><b>From the survey:</b> more than 77% of students said they wanted someone to join them for casual hanging out, even though more than 95% described their social engagement as moderate to very established.</blockquote>
+<blockquote><b>From the survey:</b> the details students wanted before joining were the activity, the organizer's name, shared interests and mutual connections. This became the content of our activity card.</blockquote>
+<blockquote><b>From our first test users, in their own words (paraphrased from interview notes):</b> one student said campus activities feel boring and he has not wanted to do something when he had no one to go with; another finds things through Instagram and friends and said his friends are sometimes busy; a third rarely opens UEngage.</blockquote>
+<blockquote><b>From the survey:</b> students said they would avoid an app that is complicated, sends unwanted notifications or has too few active users. These became our rules to keep the app small and to drop the swipe-based mode.</blockquote></div>
+''')
+
+# ---------- DESIGN ----------
+page("design.html","Design Exploration",f'''
+<h1 class="pg">Design Exploration</h1><p class="lead">From six tasks and three different ideas to one design and two tasks worth building.</p>
+<h2>Six tasks</h2>
+<p>We wrote tasks that say what a student needs to get done, not how, so several designs could be tried against them.</p>
+<table><tr><th>#</th><th>Task</th><th>Why</th></tr>
+<tr><td>1</td><td>Find and connect with other students through shared interests and campus activities</td><td>Core of the problem (themes 1 and 2)</td></tr>
+<tr><td>2</td><td>Chat simply with someone you have connected with</td><td>Hand-off to the way students already talk</td></tr>
+<tr><td>3</td><td>See activity and organizer details before deciding</td><td>Information builds trust</td></tr>
+<tr><td>4</td><td>Post or join a campus activity and make clear participation arrangements</td><td>Repeated, long-lived, drives real meetups</td></tr>
+<tr><td>5</td><td>Sign in as a verified UE student</td><td>Safety, but a one-time event</td></tr>
+<tr><td>6</td><td>Control privacy, including who can find or message me</td><td>Safety and comfort</td></tr></table>
+<h2>Three starting directions</h2>
+<p>Each of us sketched our own direction, so the ideas came from different mental models of the problem.</p>
+<div class="grid g3">
+<div class="card"><h3>Adilet: Home and Explore</h3><p>A home feed plus an Explore area where students browse activities and search for people by interest. Strong at Task 1.</p></div>
+<div class="card"><h3>Bakhrom: Activity creation</h3><p>A flow centered on posting an activity with place, time and open spots, then tracking who joined. Strong at Task 4.</p></div>
+<div class="card"><h3>Ray: Circles and safety</h3><p>Interest circles that group students by what they like, plus safety and privacy features. Strong at tasks 2, 3 and 6. A swipe-based "Blitz" mode was also explored.</p></div></div>
+<div class="note" style="margin-top:14px"><b>Team to-do before submitting:</b> add your three original sketch photos here (cs 350 2a / 2d files). I could not read the handwritten PDFs, so no sketches are shown yet. Then delete this box.</div>
+<h2>Why this direction and these two tasks</h2>
+<p>We combined the strongest parts of all three: Adilet's Home/Explore structure and people search, Bakhrom's activity-creation flow, and Ray's interest circles and safety features. The merged design is a lightweight middleman: quick to understand, so students spend less time in the app and more time at the activity.</p>
+<p><b>Why Tasks 1 and 4.</b> Together they are the app's core loop: students discover people and activities, then turn that into an in-person meeting that can lead to friendships. They are repeated, they are non-trivial, and they cover both sides of the same experience (the joiner and the organizer). The other tasks support the loop rather than define it. Chat is quick and basic, activity details help a student decide whether to join, and sign-in is a one-time event.</p>
+<p><b>Why we dropped swipe mode.</b> Another group told us it would be confusing and too much at the start, and it would look empty at launch when few activities exist. Our research said simplicity matters more than extra features, so we cut it.</p>
+<h2>Storyboards</h2>
+<p>One storyboard per task, following the same two students and the same Carson Center basketball game from both sides.</p>
+<div class="grid g2">
+{fig("sketch-task1.jpg","Task 1 sketch storyboard: a student finds a basketball activity, checks the organizer and participants, and connects with peers.","Hand-drawn storyboard for Task 1")}
+{fig("sketch-task4.jpg","Task 4 sketch storyboard: the organizer posts an activity, shares time, place and open spots, and confirms who is coming.","Hand-drawn storyboard for Task 4")}</div>
+<h3>Cleaned-up storyboards with captions</h3>
+<div class="grid">
+{fig("story-task1.jpg","Task 1, find and connect with someone new: a student looking for people to play with opens UE Connect, finds a basketball activity, checks who is hosting and joining, and connects.")}
+{fig("story-task4.jpg","Task 4, post an activity and others join: an organizer posts an activity with a time, place and number of open spots, and people join and message to confirm.")}</div>
+''')
+
+# ---------- PROTOTYPING ----------
+page("prototyping.html","Prototyping & Iteration",f'''
+<h1 class="pg">Prototyping &amp; Iteration</h1><p class="lead">Paper first, then a heuristic evaluation, then two rounds of testing with real students.</p>
+<h2>Paper prototype</h2>
+<p>We built a phone-sized paper prototype with sticky-note states for the two primary tasks. Task 1: join Basketball Night at Carson Center and connect with the host (Roman) and another participant (Bakhrom). Task 4: post "Ping Pong at Hale Hall" for four people.</p>
+{fig("overview.jpg","The whole paper prototype: screens for Task 1 (left) and Task 4 (right), with sticky notes for states and errors.")}
+<h3>Task 1 walkthrough (join and connect)</h3><div class="phones"><img src="assets/t1-0.jpg" alt="Task 1 screen 1"><img src="assets/t1-1.jpg" alt="Task 1 screen 2"><img src="assets/t1-2.jpg" alt="Task 1 screen 3"><img src="assets/t1-3.jpg" alt="Task 1 screen 4"><img src="assets/t1-4.jpg" alt="Task 1 screen 5"></div>
+<h3>Task 4 walkthrough (post an activity)</h3><div class="phones"><img src="assets/t4-0.jpg" alt="Task 4 screen 1"><img src="assets/t4-1.jpg" alt="Task 4 screen 2"><img src="assets/t4-2.jpg" alt="Task 4 screen 3"><img src="assets/t4-3.jpg" alt="Task 4 screen 4"></div>
+<p style="margin-top:12px">The prototype also showed error handling: a required-field prevention state, a recovery path to edit or cancel an activity, an empty state in place of a blank screen, and a capacity counter that stops at the open-spot limit.</p>
+<div class="grid g2" style="margin-top:12px">{yt("6dAMoeYszks","Paper prototype Task 1 walkthrough")}{yt("7ashVQhAduM","Paper prototype Task 4 walkthrough")}</div>
+<h2>Heuristic evaluation</h2>
+<p>Two evaluators outside the team, Noel and Abdo, reviewed the paper prototype against Nielsen's heuristics. They found that:</p>
+<ul><li>Users would benefit from a green or red <b>active dot</b> showing who is available now (visibility of system status).</li>
+<li>Each activity should carry an <b>icon</b> so people can recognize its type instead of reading it (recognition over recall).</li>
+<li>The <b>transitions between messages and home</b> were unclear.</li></ul>
+<h2>Usability testing, round 1 (paper prototype)</h2>
+<table><tr><th>Participant</th><th>What happened</th></tr>
+<tr><td>Spencer</td><td>Could not work out how to connect with a participant, because only the host had a + button.</td></tr>
+<tr><td>Xandre</td><td>Found "people needed" confusing, and opening the chat took over the whole screen.</td></tr>
+<tr><td>Jacob</td><td>No major issues.</td></tr></table>
+<p style="margin-top:12px">Method: each participant worked through the scenario on the paper prototype while we recorded, after signing our usability testing and video recording consent form.</p>
+<h2>Usability testing, round 2 (Figma prototype)</h2>
+<table><tr><th>Participant</th><th>Background</th><th>Task 1</th><th>Task 4</th><th>Notes</th></tr>
+<tr><td>Rusty</td><td>Senior, Computer Science</td><td>5/5</td><td>5/5</td><td>No problems</td></tr>
+<tr><td>Azim</td><td>Senior, Economics and Business Analytics</td><td>5/5</td><td>5/5</td><td>The Explore icon looks like Search</td></tr>
+<tr><td>Alexandre</td><td>Senior, Statistics and Data Science</td><td>5/5</td><td>5/5</td><td>No problems</td></tr></table>
+<p style="margin-top:12px">Ratings are the 1 to 5 scores given for each task. Recordings: <a href="https://youtu.be/44mgttofS2c">Rusty Task 1</a>, <a href="https://youtu.be/14PGvQVGu5U">Rusty Task 4</a>, <a href="https://youtu.be/esCsmpsxQo0">Azim</a>, <a href="https://youtu.be/TIHV4UAIaq8">Alexandre</a>.</p>
+<h2>Five before-and-after changes</h2>
+<div class="grid g2">
+{ba(1,"Connecting was hidden","Spencer could not find how to connect; only the host had a +.","+ appeared only beside the host.","A + Connect button sits next to every person, with a short hint explaining it.")}
+{ba(2,"&quot;People needed&quot; was confusing","Xandre did not understand it, and could not tell what number to enter.","A &quot;People needed&quot; field.","&quot;Available spots&quot;, a minus/plus stepper limited to 1 to 19.")}
+{ba(3,"Chat took over the screen","Xandre opened chat and lost the activity he was looking at.","Chat opened full screen.","Chat is a small button; the activity stays on screen.")}
+{ba(4,"Edit and cancel were risky and vague","<i>(team to confirm)</i> on paper, edit and cancel existed only as a recovery note, and it was not clear who would be told.","Edit and cancel were inline.","Edit and Cancel have their own screens, with Discard and a confirm step showing who gets notified.")}
+{ba(5,"Navigation changed between screens","Evaluators found unclear transitions between messages and home, and screens used different headers and tabs.","Headers and tabs differed between Task 1 and Task 4.","One consistent top bar and bottom tabs: Explore, Create, Profile.")}</div>
+<h2>A larger insight that changed the design</h2>
+<div class="card"><p><b>Insight: simplicity is the product.</b> The round 1 problems were all the same problem. The app asked people to learn something (who can connect, what a field means, how to leave a chat) when the point is to stop using the phone and go to the activity. We stopped adding clever features and made the structure itself predictable: every person gets the same connect button, every screen has the same bars, and chat is one tap but never in the way. The same reasoning had already led us to drop swipe mode in 2e. It shaped the larger revision from the paper prototype to the consistent three-tab Figma design.</p></div>
+''')
+
+# ---------- FINAL ----------
+FIG="https://www.figma.com/proto/N9TaEZj54U2QSC1QMAVSvg/UE-Connect"
+T1=FIG+"?node-id=59-497&starting-point-node-id=59-497&scaling=contain"
+T4=FIG+"?node-id=63-1099&starting-point-node-id=63-1099&scaling=contain"
+page("final.html","Final Design",f'''
+<h1 class="pg">Final Design</h1><p class="lead">A small, predictable app: Explore, Create, Profile.</p>
+<h2>Interactive prototype</h2>
+<p>Click through the real Figma prototype below. Task 1 starts on the Explore feed; Task 4 starts on Create. If the embed does not load, open it in Figma: <a href="{T1}">Task 1, join and connect</a> · <a href="{T4}">Task 4, post an activity</a>.</p>
+<div class="figma"><iframe src="https://embed.figma.com/proto/N9TaEZj54U2QSC1QMAVSvg/UE-Connect?node-id=59-497&starting-point-node-id=59-497&scaling=contain&embed-host=share" title="UE Connect interactive prototype" allowfullscreen loading="lazy"></iframe></div>
+<h2>Scenario walkthrough video</h2>
+<p>Both primary tasks, start to finish: a student joins Basketball Night and connects with the host, then an organizer posts an activity and manages who joins.</p>
+{yt("s2HYHNHoRTY","UE Connect scenario walkthrough")}
+<div class="note" style="margin-top:12px"><b>Team to-do:</b> the assignment asks for a 2 to 4 minute video that shows both tasks. Check this video's length and that it shows both tasks; our promo video is 1:55, which is too short. Replace the link in final.html if needed.</div>
+<h2>Annotated key screens</h2>
+<p>These are the final screens, grouped by what they do. Notes below each group say what decisions we made and how they support digital wellbeing.</p>
+{fig("final1.jpg","Get started: UE-account sign-in, profile setup with interests, the Home feed, activity details and Create activity.")}
+<ul><li><b>UE-only sign-in.</b> Only verified students get in, so a student meeting a stranger knows they are a fellow Ace. Trust was our second research theme.</li>
+<li><b>Activity details show who, what and with whom.</b> Organizer name, shared interests and who else is going were exactly what survey respondents wanted before joining. Join and Message Host are the only two actions.</li>
+<li><b>Create activity is short.</b> One screen with a time, place, category and an "available spots" stepper from 1 to 19, a direct result of round 1 testing.</li></ul>
+{fig("final2.jpg","Explore and connect: Home with search, circles and For You; Explore with Activities, Events, People and Map; student profile; circle; messages.")}
+<ul><li><b>Three tabs only.</b> Explore, Create, Profile. We tested a consistent bar after round 1 because predictable navigation is what let round 2 users give 5 out of 5.</li>
+<li><b>+ Connect everywhere.</b> Every person has the same connect button, fixing the problem Spencer had.</li>
+<li><b>Chat is a button.</b> The conversation never takes over the screen, so students stay oriented and move quickly to the real activity.</li></ul>
+{fig("final3.jpg","Explore views, map, profile and privacy settings.")}
+{fig("final4.jpg","Safety and support, notification settings and Edit Profile.")}
+<ul><li><b>Privacy is in the user's hands.</b> Profile visibility, who can send a request and who can message you are explicit settings, and discovery can be turned off.</li>
+<li><b>Safety is a first-class feature.</b> Report an incident with a Public Safety case number, block, share my plans and campus resources are one screen away. Personal safety was a concern in our research.</li>
+<li><b>Light notifications.</b> A dedicated notification settings screen lets students keep alerts small, since unwanted notifications were a reason to quit.</li></ul>
+<h3>How the design supports digital wellbeing</h3>
+<p>The app has a purpose and an end: find an activity, join, put the phone away. It has no endless feed, no swipe mechanic and no streaks. It shortens the path from wanting company to having it, protects privacy by default, and gives students control over visibility and notifications.</p>
+''')
+
+# ---------- REFLECTION ----------
+page("reflection.html","Reflection",f'''
+<h1 class="pg">Reflection</h1><p class="lead">What we learned, what did not work, and what we would do next.</p>
+<h2>Team reflection</h2>
+<div class="card ref">
+<p>We started this project thinking the problem was loneliness. The survey told us something more useful: most students already describe their social life as established, and more than three quarters still wanted someone to join them for casual plans. That changed our idea of digital wellbeing. It is less about adding a place to socialize online and more about removing small frictions between wanting company and getting it, without the app competing for attention.</p>
+<p>What worked was starting with three different ideas and merging the best of each. Combining Home/Explore, activity creation and circles gave us a design none of us would have drawn alone, and dropping swipe mode because another group found it confusing kept us honest about simplicity. Testing early paid off: a paper prototype exposed that only hosts had a connect button and that "people needed" confused people, problems we would not have caught from inside the team.</p>
+<p>What did not work as well was research breadth. We surveyed 30 students, which gave us direction but not depth, and our round 2 testers were all seniors in technical or analytical majors who all rated both tasks 5 out of 5. High scores from similar people are encouraging but not strong evidence. Freshmen and international students, the people we say we are helping most, were under-represented. We also have a critical-mass risk we could only talk about, not test: an app for finding people is useless when few use it.</p>
+<p>The design changed from three separate concepts to one consistent three-tab app, with + Connect on every person, "available spots" instead of "people needed", chat as a button and proper edit and cancel screens. Next we would test with first-year and international students, run a real pilot in one residence hall to see whether activity reaches critical mass, and check the Explore icon, which Azim said looks like Search.</p></div>
+<h2>Individual reflections</h2>
+<div class="note"><b>Draft status:</b> each member should read and rewrite their own reflection so it is specific and true to them. Adilet's is a first draft built only from the project record; Ray's and Bakhrom's are empty prompts. Delete this box when done.</div>
+<h3>Adilet Sharshekeev</h3>
+<div class="card ref">
+<p><b>Contribution.</b> I proposed the Home and Explore structure and the people search that became the spine of UE Connect, and I worked on the research, the prototypes and testing with the team. In the combined design I mostly owned how someone moves from browsing the feed to a person or activity page and back, which is why consistent navigation matters so much to me.</p>
+<p><b>A moment that surprised me.</b> In round 1, Spencer could not find how to connect with anyone, because only the host had a + button. To us it was obvious; to him it was invisible. I had assumed that a user would simply discover the connect action, and that assumption was wrong. Later, Azim told us the Explore icon looks like Search, the same kind of mistake in a smaller form. Both moments taught me that my own familiarity with the design is a poor guide to what is obvious.</p>
+<p><b>A decision I would change.</b> I would test with first-year and international students much earlier. Our round 2 testers were all seniors who gave 5 out of 5 for both tasks, and I trust that result less than the earlier ones that found problems. I would also run the survey with more depth so the themes rest on more than 30 responses. Hearing from the people we say we are helping most would make the whole design more credible.</p>
+<p><b>What I learned about human-centered design.</b> The most useful findings came from watching someone struggle, not from what I thought was a good idea. Cheap paper tests exposed problems that would have been expensive to fix in Figma. I also learned that saying no is part of design: dropping the swipe mode made the product clearer.</p>
+<p><b>Future application.</b> I will test early with people unlike me, check that every important action is visible to a first-time user, and treat a fast, predictable interface as a wellbeing feature when I build software.</p></div>
+<h3>Hriddhan (Ray) Gupta</h3>
+<div class="note">Ray: write 300 to 500 words covering (1) your contribution (interest circles, safety features), (2) a moment evidence changed your mind or surprised you, (3) a decision you would change, (4) what you learned about human-centered design, (5) how you will apply it. Replace this box.</div>
+<h3>Bakhrom Nasurullaev</h3>
+<div class="note">Bakhrom: write 300 to 500 words covering (1) your contribution (activity-creation flow, Task 4), (2) a moment evidence changed your mind or surprised you, (3) a decision you would change, (4) what you learned about human-centered design, (5) how you will apply it. Replace this box.</div>
+''')
+
+# ---------- TEAM ----------
+def member(ini,name,role,txt): return f'<div class="card"><div class="who"><div class="av">{ini}</div><div><h3 style="margin:0">{name}</h3><span style="color:var(--mut)">{role}</span></div></div><p>{txt}</p></div>'
+page("team.html","Team",f'''
+<h1 class="pg">Team</h1><p class="lead">Three UE students, one shared design.</p>
+<div class="grid g3">
+{member("RG","Hriddhan (Ray) Gupta","Interest circles and safety","Designed the interest circles and the safety and privacy features that are in the final design, and took part in research, testing and the final prototype.")}
+{member("AS","Adilet Sharshekeev","Home/Explore and people search","Designed the Home and Explore structure and people search that anchor the app, and took part in research, testing and the final prototype.")}
+{member("BN","Bakhrom Nasurullaev","Activity creation","Designed the activity-creation flow (Task 4), and took part in research, testing and the final prototype.")}</div>
+<div class="note" style="margin-top:14px"><b>Team to-do:</b> add each member's photo (put images in assets/, replace the initials in team.html), confirm roles, and add any optional links (LinkedIn, GitHub).</div>
+<h2>AI use statement</h2>
+<div class="card"><p>We used Claude, an AI assistant from Anthropic, to help prepare this portfolio website and some earlier course material. In this portfolio it helped us organize our milestone documents into a story, draft page text and build the site's HTML and styling. It also helped us tidy captions and check the structure against the assignment.</p>
+<p>The research, survey, sketches, paper and Figma prototypes, usability tests and all findings are our own work and come from our real milestone submissions. We reviewed and edited the AI-assisted text and we are responsible for everything on this site.</p>
+<p><i>Team: confirm this statement matches what each of you actually did, and list any other AI use (for example in earlier milestones) before submitting.</i></p></div>
+<h2>Course</h2><p>CS 350 Introduction to HCI, University of Evansville, Fall 2026. Project: UE Connect.</p>
+''')
