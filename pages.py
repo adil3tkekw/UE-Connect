@@ -4,7 +4,7 @@ page("index.html","Overview",f'''
 <h1>UE Connect</h1><p style="font-size:22px"><b>Changing lives, one connection at a time.</b></p>
 <p>A lightweight campus app that turns "I wish I had someone to go with" into a plan, a place and a few new people.</p>
 <p style="margin-top:16px">Hriddhan (Ray) Gupta · Adilet Sharshekeev · Bakhrom Nasurullaev<br>University of Evansville</p></div>
-<img src="assets/hero.jpg" alt="UE Connect final design: welcome and sign-in, profile setup, home feed, activity details and create activity screens"></section>
+<img src="assets/hero.png" alt="UE Connect final design: welcome and sign-in, profile setup, home feed, activity details and create activity screens"></section>
 <h2>Teaser video</h2>
 {yt('DbCva-w1u48','UE Connect teaser video')}
 <h2>Summary</h2>
