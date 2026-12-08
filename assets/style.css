@@ -8,7 +8,7 @@ header.site .in{max-width:1080px;margin:auto;padding:10px 20px;display:flex;gap:
 nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:6px 10px;border-radius:8px}
 nav a:hover{background:var(--soft)}nav a[aria-current=page]{background:var(--p);color:#fff}
 main{max-width:1080px;margin:auto;padding:28px 20px 70px}
-.hero{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border-radius:22px;padding:44px 36px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.hero{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border-radius:22px;padding:44px 36px;display:grid;grid-template-columns:1fr;gap:26px}.hero img{background:#fff;width:100%}
 .hero h1{font-size:clamp(30px,5vw,50px);line-height:1.1;margin:0 0 12px}.hero p{margin:6px 0;opacity:.95}
 .hero img{border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
 .pill{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 12px;font-size:14px;margin:2px 4px 2px 0}

@@ -4,7 +4,9 @@ page("index.html","Overview",f'''
 <h1>UE Connect</h1><p style="font-size:22px"><b>Changing lives, one connection at a time.</b></p>
 <p>A lightweight campus app that turns "I wish I had someone to go with" into a plan, a place and a few new people.</p>
 <p style="margin-top:16px">Hriddhan (Ray) Gupta · Adilet Sharshekeev · Bakhrom Nasurullaev<br>University of Evansville</p></div>
-<img src="assets/final1.jpg" alt="UE Connect screens: sign-in, profile setup, home feed, activity details and create activity"></section>
+<img src="assets/hero.jpg" alt="UE Connect final design: welcome and sign-in, profile setup, home feed, activity details and create activity screens"></section>
+<h2>Teaser video</h2>
+{yt('DbCva-w1u48','UE Connect teaser video')}
 <h2>Summary</h2>
 <p>University of Evansville students living on campus say they are fairly connected, yet more than three quarters wanted someone to join them for casual hanging out. The problem is not a lack of friends; it is the effort and awkwardness of finding someone free right now. Today that happens through direct texts, group chats and Instagram, which work well for people you already know and poorly for everyone else.</p>
 <p>Our solution, UE Connect, is a UE-only mobile web app built around one loop: post or join an activity, then meet in person. Students browse activities and people on an Explore tab, see who is hosting and what to expect, join in a tap, and post their own activity with a time, place and number of open spots. Privacy controls and a Public Safety reporting page are built in, and the app deliberately stays small so people spend their time at the activity, not in the app.</p>
@@ -75,7 +77,7 @@ page("design.html","Design Exploration",f'''
 <div class="card"><h3>Ray: Circles and safety</h3><p>Interest circles that group students by what they like, plus safety and privacy features. Strong at tasks 2, 3 and 6. A swipe-based "Blitz" mode was also explored.</p></div></div>
 <h3>Ideation sheet</h3>
 {fig("ideation.jpg","Our team ideation sheet: a grid of ideas and quick interface sketches for helping students find people and activities.")}
-<div class="note" style="margin-top:14px"><b>Team to-do before submitting:</b> if you have separate sketches for each of the three directions above, add them here; otherwise delete this box.</div>
+
 <h2>Why this direction and these two tasks</h2>
 <p>We combined the strongest parts of all three: Adilet's Home/Explore structure and people search, Bakhrom's activity-creation flow, and Ray's interest circles and safety features. The merged design is a lightweight middleman: quick to understand, so students spend less time in the app and more time at the activity.</p>
 <p><b>Why Tasks 1 and 4.</b> Together they are the app's core loop: students discover people and activities, then turn that into an in-person meeting that can lead to friendships. They are repeated, they are non-trivial, and they cover both sides of the same experience (the joiner and the organizer). The other tasks support the loop rather than define it. Chat is quick and basic, activity details help a student decide whether to join, and sign-in is a one-time event.</p>
@@ -126,7 +128,7 @@ page("prototyping.html","Prototyping & Iteration",f'''
 {ba(4,"Edit and cancel were risky and vague","<i>(team to confirm)</i> on paper, edit and cancel existed only as a recovery note, and it was not clear who would be told.","Edit and cancel were inline.","Edit and Cancel have their own screens, with Discard and a confirm step showing who gets notified.")}
 {ba(5,"Navigation changed between screens","Evaluators found unclear transitions between messages and home, and screens used different headers and tabs.","Headers and tabs differed between Task 1 and Task 4.","One consistent top bar and bottom tabs: Explore, Create, Profile.")}</div>
 <h2>A larger insight that changed the design</h2>
-<div class="card"><p><b>Insight: simplicity is the product.</b> The round 1 problems were all the same problem. The app asked people to learn something (who can connect, what a field means, how to leave a chat) when the point is to stop using the phone and go to the activity. We stopped adding clever features and made the structure itself predictable: every person gets the same connect button, every screen has the same bars, and chat is one tap but never in the way. The same reasoning had already led us to drop swipe mode in 2e. It shaped the larger revision from the paper prototype to the consistent three-tab Figma design.</p></div>
+<div class="card"><p><b>Insight: simplicity is the product.</b> The round 1 problems were all the same problem. The app asked people to learn something (who can connect, what a field means, how to leave a chat) when the point is to stop using the phone and go to the activity. We stopped adding clever features and made the structure itself predictable: every person gets the same connect button, every screen has the same bars, and chat is one tap but never in the way. The same reasoning had already led us to drop swipe mode in 2e. It shaped the larger revision from the paper prototype to the consistent Figma design.</p></div>
 ''')
 
 # ---------- FINAL ----------
@@ -134,7 +136,7 @@ FIG="https://www.figma.com/proto/N9TaEZj54U2QSC1QMAVSvg/UE-Connect"
 T1=FIG+"?node-id=59-497&starting-point-node-id=59-497&scaling=contain"
 T4=FIG+"?node-id=63-1099&starting-point-node-id=63-1099&scaling=contain"
 page("final.html","Final Design",f'''
-<h1 class="pg">Final Design</h1><p class="lead">A small, predictable app: Explore, Create, Profile.</p>
+<h1 class="pg">Final Design</h1><p class="lead">A small, predictable app with the same navigation on every screen.</p>
 <h2>Interactive prototype</h2>
 <p>Click through the real Figma prototype below. Task 1 starts on the Explore feed; Task 4 starts on Create. If the embed does not load, open it in Figma: <a href="{T1}">Task 1, join and connect</a> · <a href="{T4}">Task 4, post an activity</a>.</p>
 <div class="figma"><iframe src="https://embed.figma.com/proto/N9TaEZj54U2QSC1QMAVSvg/UE-Connect?node-id=59-497&starting-point-node-id=59-497&scaling=contain&embed-host=share" title="UE Connect interactive prototype" allowfullscreen loading="lazy"></iframe></div>
@@ -147,9 +149,9 @@ page("final.html","Final Design",f'''
 {fig("final1.jpg","Get started: UE-account sign-in, profile setup with interests, the Home feed, activity details and Create activity.")}
 <ul><li><b>UE-only sign-in.</b> Only verified students get in, so a student meeting a stranger knows they are a fellow Ace. Trust was our second research theme.</li>
 <li><b>Activity details show who, what and with whom.</b> Organizer name, shared interests and who else is going were exactly what survey respondents wanted before joining. Join and Message Host are the only two actions.</li>
-<li><b>Create activity is short.</b> One screen with a time, place, category and an "available spots" stepper from 1 to 19, a direct result of round 1 testing.</li></ul>
+<li><b>Create activity is short.</b> One screen with a title, category, date and time, location, number of spots and who to post to. Round 1 testing led us to clarify the spots field.</li></ul>
 {fig("final2.jpg","Explore and connect: Home with search, circles and For You; Explore with Activities, Events, People and Map; student profile; circle; messages.")}
-<ul><li><b>Three tabs only.</b> Explore, Create, Profile. We tested a consistent bar after round 1 because predictable navigation is what let round 2 users give 5 out of 5.</li>
+<ul><li><b>Consistent navigation.</b> The same top bar and bottom tab bar appear on every main screen. We made this consistent after round 1, and round 2 users then rated both tasks 5 out of 5.</li>
 <li><b>+ Connect everywhere.</b> Every person has the same connect button, fixing the problem Spencer had.</li>
 <li><b>Chat is a button.</b> The conversation never takes over the screen, so students stay oriented and move quickly to the real activity.</li></ul>
 {fig("final3.jpg","Explore views, map, profile and privacy settings.")}
@@ -169,7 +171,7 @@ page("reflection.html","Reflection",f'''
 <p>We started this project thinking the problem was loneliness. The survey told us something more useful: most students already describe their social life as established, and more than three quarters still wanted someone to join them for casual plans. That changed our idea of digital wellbeing. It is less about adding a place to socialize online and more about removing small frictions between wanting company and getting it, without the app competing for attention.</p>
 <p>What worked was starting with three different ideas and merging the best of each. Combining Home/Explore, activity creation and circles gave us a design none of us would have drawn alone, and dropping swipe mode because another group found it confusing kept us honest about simplicity. Testing early paid off: a paper prototype exposed that only hosts had a connect button and that "people needed" confused people, problems we would not have caught from inside the team.</p>
 <p>What did not work as well was research breadth. We surveyed 30 students, which gave us direction but not depth, and our round 2 testers were all seniors in technical or analytical majors who all rated both tasks 5 out of 5. High scores from similar people are encouraging but not strong evidence. Freshmen and international students, the people we say we are helping most, were under-represented. We also have a critical-mass risk we could only talk about, not test: an app for finding people is useless when few use it.</p>
-<p>The design changed from three separate concepts to one consistent three-tab app, with + Connect on every person, "available spots" instead of "people needed", chat as a button and proper edit and cancel screens. Next we would test with first-year and international students, run a real pilot in one residence hall to see whether activity reaches critical mass, and check the Explore icon, which Azim said looks like Search.</p></div>
+<p>The design changed from three separate concepts to one consistent app, with + Connect on every person, "available spots" instead of "people needed", chat as a button and proper edit and cancel screens. Next we would test with first-year and international students, run a real pilot in one residence hall to see whether activity reaches critical mass, and check the Explore icon, which Azim said looks like Search.</p></div>
 <h2>Individual reflections</h2>
 <div class="note"><b>Draft status:</b> each member should read and rewrite their own reflection so it is specific and true to them. Adilet's is a first draft built only from the project record; Ray's and Bakhrom's are empty prompts. Delete this box when done.</div>
 <h3>Adilet Sharshekeev</h3>
