@@ -9,7 +9,7 @@ page("index.html","Overview",f'''
 {yt('DbCva-w1u48','UE Connect teaser video')}
 <h2>Summary</h2>
 <p>University of Evansville students living on campus say they are fairly connected, yet more than three quarters wanted someone to join them for casual hanging out. The problem is not a lack of friends; it is the effort and awkwardness of finding someone free right now. Today that happens through direct texts, group chats and Instagram, which work well for people you already know and poorly for everyone else.</p>
-<p>Our solution, UE Connect, is a UE-only mobile web app built around one loop: post or join an activity, then meet in person. Students browse activities and people on an Explore tab, see who is hosting and what to expect, join in a tap, and post their own activity with a time, place and number of open spots. Privacy controls and a Public Safety reporting page are built in, and the app deliberately stays small so people spend their time at the activity, not in the app.</p>
+<p>Our solution, UE Connect, is a UE-only mobile web app built around one loop: post or join an activity, then meet in person. Students browse activities and people on an Explore tab, see who is hosting and what to expect, join in a tap, and post their own activity with a time, place and number of open spots. The app deliberately stays small so people spend their time at the activity, not in the app.</p>
 <p>We researched with a 30-student survey, wrote six tasks and sketched three directions, built a paper prototype, ran a heuristic evaluation and two rounds of usability testing, and refined the design in Figma. Ray led interest circles and safety, Adilet the Home/Explore structure and people search, and Bakhrom the activity-creation flow; all three built, tested and wrote together.</p>
 <div class="toc">
 <a href="research.html"><b>1 · Problem &amp; Research</b><span>Why it matters for digital wellbeing, survey of 30 students, three themes</span></a>
@@ -138,29 +138,34 @@ T4=FIG+"?node-id=63-1099&starting-point-node-id=63-1099&scaling=contain"
 page("final.html","Final Design",f'''
 <h1 class="pg">Final Design</h1><p class="lead">A small, predictable app with the same navigation on every screen.</p>
 <h2>Interactive prototype</h2>
-<p>Click through the real Figma prototype below. Task 1 starts on the Explore feed; Task 4 starts on Create. If the embed does not load, open it in Figma: <a href="{T1}">Task 1, join and connect</a> · <a href="{T4}">Task 4, post an activity</a>.</p>
+<p>Click through the real Figma prototype below. It opens on Task 1 (the Explore feed); use the links to start Task 4 (posting an activity). If the embed does not load, open it in Figma: <a href="{T1}">Task 1, join and connect</a> · <a href="{T4}">Task 4, post an activity</a>.</p>
 <div class="figma"><iframe src="https://embed.figma.com/proto/N9TaEZj54U2QSC1QMAVSvg/UE-Connect?node-id=59-497&starting-point-node-id=59-497&scaling=contain&embed-host=share" title="UE Connect interactive prototype" allowfullscreen loading="lazy"></iframe></div>
 <h2>Scenario walkthrough video</h2>
 <p>Both primary tasks, start to finish: a student joins Basketball Night and connects with the host, then an organizer posts an activity and manages who joins.</p>
 {yt("s2HYHNHoRTY","UE Connect scenario walkthrough")}
 <div class="note" style="margin-top:12px"><b>Team to-do:</b> the assignment asks for a 2 to 4 minute video that shows both tasks. Check this video's length and that it shows both tasks; our promo video is 1:55, which is too short. Replace the link in final.html if needed.</div>
 <h2>Annotated key screens</h2>
-<p>These are the final screens, grouped by what they do. Notes below each group say what decisions we made and how they support digital wellbeing.</p>
-{fig("final1.jpg","Get started: UE-account sign-in, profile setup with interests, the Home feed, activity details and Create activity.")}
-<ul><li><b>UE-only sign-in.</b> Only verified students get in, so a student meeting a stranger knows they are a fellow Ace. Trust was our second research theme.</li>
-<li><b>Activity details show who, what and with whom.</b> Organizer name, shared interests and who else is going were exactly what survey respondents wanted before joining. Join and Message Host are the only two actions.</li>
-<li><b>Create activity is short.</b> One screen with a title, category, date and time, location, number of spots and who to post to. Round 1 testing led us to clarify the spots field.</li></ul>
-{fig("final2.jpg","Explore and connect: Home with search, circles and For You; Explore with Activities, Events, People and Map; student profile; circle; messages.")}
-<ul><li><b>Consistent navigation.</b> The same top bar and bottom tab bar appear on every main screen. We made this consistent after round 1, and round 2 users then rated both tasks 5 out of 5.</li>
-<li><b>+ Connect everywhere.</b> Every person has the same connect button, fixing the problem Spencer had.</li>
-<li><b>Chat is a button.</b> The conversation never takes over the screen, so students stay oriented and move quickly to the real activity.</li></ul>
-{fig("final3.jpg","Explore views, map, profile and privacy settings.")}
-{fig("final4.jpg","Safety and support, notification settings and Edit Profile.")}
-<ul><li><b>Privacy is in the user's hands.</b> Profile visibility, who can send a request and who can message you are explicit settings, and discovery can be turned off.</li>
-<li><b>Safety is a first-class feature.</b> Report an incident with a Public Safety case number, block, share my plans and campus resources are one screen away. Personal safety was a concern in our research.</li>
-<li><b>Light notifications.</b> A dedicated notification settings screen lets students keep alerts small, since unwanted notifications were a reason to quit.</li></ul>
+<p>These screens are from the final Figma prototype. Each note says what we decided and why.</p>
+<h3>Task 1: join an activity and connect</h3>
+<div class="shots">
+<figure class="shot"><img src="assets/s-explore.jpg" alt="Explore" loading="lazy"><figcaption><b>Explore.</b> One search bar, four filter chips and an &quot;Up next for you&quot; list. Spots left show on each card, so students see availability without opening anything.</figcaption></figure>
+<figure class="shot"><img src="assets/s-card.jpg" alt="Card expands in place" loading="lazy"><figcaption><b>Card expands in place.</b> Details (place, time, skill level, spots left) open inside the feed, and one purple button reads &quot;Join&quot;. It keeps students on one screen and lowers the effort of saying yes.</figcaption></figure>
+<figure class="shot"><img src="assets/s-going.jpg" alt="Who's going" loading="lazy"><figcaption><b>Who's going.</b> Every person has a + Connect button, with a short hint above. This fixed the round 1 problem where only the host had a +. A progress bar shows how full the activity is, and chat is a small button.</figcaption></figure>
+<figure class="shot"><img src="assets/s-sent.jpg" alt="Undo and pending" loading="lazy"><figcaption><b>Undo and pending.</b> A toast confirms the request and offers Undo, and the button changes to Pending. Students get feedback and an easy way out, and no confirmation dialog interrupts them.</figcaption></figure>
+<figure class="shot"><img src="assets/s-notif.jpg" alt="Notifications" loading="lazy"><figcaption><b>Notifications.</b> Short, useful alerts such as accepted requests, with a Clear all button. Notifications are kept to what matters, since unwanted notifications were a reason to quit in our survey.</figcaption></figure>
+<figure class="shot"><img src="assets/s-profile.jpg" alt="Connections on profile" loading="lazy"><figcaption><b>Connections on profile.</b> Connections and interests sit on a plain profile, so a new connection becomes a real person you can recognize at the next activity.</figcaption></figure>
+</div>
+<h3>Task 4: post an activity and track who joins</h3>
+<div class="shots">
+<figure class="shot"><img src="assets/s-errors.jpg" alt="Errors say what to fix" loading="lazy"><figcaption><b>Errors say what to fix.</b> Required fields are marked and each error sits next to its field in plain words, for example &quot;Pick a category&quot;.</figcaption></figure>
+<figure class="shot"><img src="assets/s-filled.jpg" alt="One short form" loading="lazy"><figcaption><b>One short form.</b> Title, category, date and time, location, and available spots. &quot;Available spots&quot; with a minus/plus stepper and a helper line replaced the confusing &quot;People needed&quot; field.</figcaption></figure>
+<figure class="shot"><img src="assets/s-posted.jpg" alt="Posted" loading="lazy"><figcaption><b>Posted.</b> A confirmation card shows how the activity will look on Explore, with 1/4 going, and a Manage button for what happens next.</figcaption></figure>
+<figure class="shot"><img src="assets/s-manage.jpg" alt="Manage" loading="lazy"><figcaption><b>Manage.</b> The organizer sees who joined and when, can connect with them, open the group chat, edit or cancel. Everything needed after posting is on one screen.</figcaption></figure>
+<figure class="shot"><img src="assets/s-discard.jpg" alt="Safe to back out" loading="lazy"><figcaption><b>Safe to back out.</b> Leaving an edit asks &quot;Discard your changes?&quot; and explains that the activity stays as it was and nobody is notified. Students can try things without fear of mistakes.</figcaption></figure>
+<figure class="shot"><img src="assets/s-cancel.jpg" alt="Cancel tells who is told" loading="lazy"><figcaption><b>Cancel tells who is told.</b> The cancel screen lists exactly who will get a cancellation notice and warns that it cannot be undone, with &quot;Keep activity&quot; as an easy way out.</figcaption></figure>
+</div>
 <h3>How the design supports digital wellbeing</h3>
-<p>The app has a purpose and an end: find an activity, join, put the phone away. It has no endless feed, no swipe mechanic and no streaks. It shortens the path from wanting company to having it, protects privacy by default, and gives students control over visibility and notifications.</p>
+<p>The app has a clear purpose and an end: find or post an activity, join, then put the phone away. There is no endless feed, no swipe mechanic and no streaks. Three tabs (Explore, Create, Profile), one primary action per screen and plain language keep the time spent in the app short. Notifications are limited to useful events, and students are always told what will happen before it does (who is notified, what can be undone). That respects both their attention and their trust. Privacy and safety controls such as visibility settings and reporting were part of our earlier concept; they are next steps for a launch, not part of this tested prototype.</p>
 ''')
 
 # ---------- REFLECTION ----------
