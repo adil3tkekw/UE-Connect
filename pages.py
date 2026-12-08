@@ -73,7 +73,9 @@ page("design.html","Design Exploration",f'''
 <div class="card"><h3>Adilet: Home and Explore</h3><p>A home feed plus an Explore area where students browse activities and search for people by interest. Strong at Task 1.</p></div>
 <div class="card"><h3>Bakhrom: Activity creation</h3><p>A flow centered on posting an activity with place, time and open spots, then tracking who joined. Strong at Task 4.</p></div>
 <div class="card"><h3>Ray: Circles and safety</h3><p>Interest circles that group students by what they like, plus safety and privacy features. Strong at tasks 2, 3 and 6. A swipe-based "Blitz" mode was also explored.</p></div></div>
-<div class="note" style="margin-top:14px"><b>Team to-do before submitting:</b> add your three original sketch photos here (cs 350 2a / 2d files). I could not read the handwritten PDFs, so no sketches are shown yet. Then delete this box.</div>
+<h3>Ideation sheet</h3>
+{fig("ideation.jpg","Our team ideation sheet: a grid of ideas and quick interface sketches for helping students find people and activities.")}
+<div class="note" style="margin-top:14px"><b>Team to-do before submitting:</b> if you have separate sketches for each of the three directions above, add them here; otherwise delete this box.</div>
 <h2>Why this direction and these two tasks</h2>
 <p>We combined the strongest parts of all three: Adilet's Home/Explore structure and people search, Bakhrom's activity-creation flow, and Ray's interest circles and safety features. The merged design is a lightweight middleman: quick to understand, so students spend less time in the app and more time at the activity.</p>
 <p><b>Why Tasks 1 and 4.</b> Together they are the app's core loop: students discover people and activities, then turn that into an in-person meeting that can lead to friendships. They are repeated, they are non-trivial, and they cover both sides of the same experience (the joiner and the organizer). The other tasks support the loop rather than define it. Chat is quick and basic, activity details help a student decide whether to join, and sign-in is a one-time event.</p>
