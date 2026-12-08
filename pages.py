@@ -137,9 +137,11 @@ T1=FIG+"?node-id=59-497&starting-point-node-id=59-497&scaling=contain"
 T4=FIG+"?node-id=63-1099&starting-point-node-id=63-1099&scaling=contain"
 page("final.html","Final Design",f'''
 <h1 class="pg">Final Design</h1><p class="lead">A small, predictable app with the same navigation on every screen.</p>
-<h2>Interactive prototype</h2>
-<p>Click through the real Figma prototype below. It opens on Task 1 (the Explore feed); use the links to start Task 4 (posting an activity). If the embed does not load, open it in Figma: <a href="{T1}">Task 1, join and connect</a> · <a href="{T4}">Task 4, post an activity</a>.</p>
-<div class="figma"><iframe src="https://embed.figma.com/proto/N9TaEZj54U2QSC1QMAVSvg/UE-Connect?node-id=59-497&starting-point-node-id=59-497&scaling=contain&embed-host=share" title="UE Connect interactive prototype" allowfullscreen loading="lazy"></iframe></div>
+<h2>Interactive prototypes</h2>
+<p>Click through the real Figma prototypes below, one for each primary task. If an embed does not load, open it in Figma: <a href="{T1}">Task 1</a> · <a href="{T4}">Task 4</a>.</p>
+<div class="grid g2">
+<div><h3 style="margin-top:0">Task 1: join an activity and connect</h3><div class="figma"><iframe src="https://embed.figma.com/proto/N9TaEZj54U2QSC1QMAVSvg/UE-Connect?node-id=59-497&starting-point-node-id=59-497&scaling=contain&hide-ui=1&embed-host=share" title="UE Connect prototype, Task 1" allowfullscreen loading="lazy"></iframe></div></div>
+<div><h3 style="margin-top:0">Task 4: post an activity and track who joins</h3><div class="figma"><iframe src="https://embed.figma.com/proto/N9TaEZj54U2QSC1QMAVSvg/UE-Connect?node-id=63-1099&starting-point-node-id=63-1099&scaling=contain&hide-ui=1&embed-host=share" title="UE Connect prototype, Task 4" allowfullscreen loading="lazy"></iframe></div></div></div>
 <h2>Scenario walkthrough video</h2>
 <p>Both primary tasks, start to finish: a student joins Basketball Night and connects with the host, then an organizer posts an activity and manages who joins.</p>
 {yt("s2HYHNHoRTY","UE Connect scenario walkthrough")}

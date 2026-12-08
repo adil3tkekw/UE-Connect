@@ -37,3 +37,6 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-ali
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:28px 22px}.ba .row{grid-template-columns:1fr}.figma{height:560px}}
 
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;align-items:start}.shot img{width:100%;border-radius:16px;border:1px solid var(--line)}.shot figcaption{font-size:14.5px;line-height:1.5}
+
+.figma{height:760px;background:#000}
+@media(max-width:760px){.figma{height:680px}}
