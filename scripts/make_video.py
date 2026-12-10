@@ -6,7 +6,20 @@ Run from the repo root with the venv in video_work/:
     video_work/venv/Scripts/python -m piper.download_voices --download-dir video_work/voices en_US-ryan-high
     video_work/venv/Scripts/python scripts/make_video.py
 
-Each scene's narration is synthesized separately with Piper, and the scene is
+Cloned-voice version (--clone): narration in a team member's own voice with F5-TTS,
+from a ~10 s sample video_work/ref_voice.wav and its transcript video_work/ref_voice.txt.
+Needs a CUDA PyTorch venv (video_work/clone_venv: torch torchaudio f5-tts soundfile
+pillow imageio-ffmpeg) and ffmpeg.exe in video_work/bin. Every sentence is transcribed
+back with Whisper and regenerated with a new seed if the words come out wrong.
+    video_work/clone_venv/Scripts/python scripts/make_video.py --clone
+
+Recorded version (--recorded FILE), used for the final video: a team member reads the
+script in one take; it is transcribed with Whisper, kept continuous for natural flow,
+lightly denoised, long pauses and repeated words are trimmed, and the picture cuts to
+each screen just before its first words (ANCHORS).
+    video_work/clone_venv/Scripts/python scripts/make_video.py --recorded video_work/rec/original.ogg
+
+Each scene's narration is synthesized separately, and the scene is
 held on screen for exactly as long as its narration (plus short pauses).
 Frames are drawn with Pillow from the exported final screens in assets/ and
 piped to ffmpeg; audio is loudness-normalized (loudnorm) and muxed as AAC.
@@ -14,6 +27,7 @@ piped to ffmpeg; audio is loudness-normalized (loudnorm) and muxed as AAC.
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import wave
@@ -35,6 +49,11 @@ WHITE = (255, 255, 255)
 LEAD, TAIL = 0.30, 0.45       # silence before / after each scene's narration (s)
 SENT_GAP = 0.45               # pause between sentences (s)
 LENGTH_SCALE = 1.30           # Piper speaking rate (higher = slower)
+CLONE = "--clone" in sys.argv  # use the F5-TTS cloned voice instead of Piper
+CLONE_SPEED = 0.92            # F5-TTS speaking rate (lower = slower)
+MAX_PAUSE = 0.40              # longest pause allowed inside the cloned narration (s)
+REF_WAV = os.path.join(WORK, "ref_voice.wav")
+REF_TXT = os.path.join(WORK, "ref_voice.txt")
 XFADE = 0.45                  # cross-fade into each scene (s)
 NAMES = "Hriddhan (Ray) Gupta  ·  Adilet Sharshekeev  ·  Bakhrom Nasurullaev"
 COURSE = "CS 350  ·  University of Evansville"
@@ -135,18 +154,132 @@ def synth(voice, text, path):
         w.writeframes(audio.tobytes())
 
 
+def load_clone():
+    os.environ["PATH"] = os.path.join(WORK, "bin") + os.pathsep + os.environ["PATH"]
+    import soundfile as sf
+    import torch
+    import torchaudio
+
+    def _load(path, *a, **k):          # torchaudio's torchcodec backend needs FFmpeg DLLs; use soundfile
+        d, sr = sf.read(str(path), dtype="float32", always_2d=True)
+        return torch.from_numpy(d.T.copy()), sr
+    torchaudio.load = _load
+    from f5_tts.api import F5TTS
+    return F5TTS(device="cuda" if torch.cuda.is_available() else "cpu")
+
+
+def _words(t):
+    return re.sub(r"[^a-z0-9 ]", " ", t.lower().replace("'", "")).split()
+
+
+def word_error(ref, hyp):
+    r, h = _words(ref), _words(hyp)
+    d = list(range(len(h) + 1))
+    for i in range(1, len(r) + 1):
+        prev, d[0] = d[0], i
+        for j in range(1, len(h) + 1):
+            prev, d[j] = d[j], min(d[j] + 1, d[j - 1] + 1, prev + (r[i - 1] != h[j - 1]))
+    return d[len(h)] / max(1, len(r))
+
+
+def shorten_pauses(wav, sr, thresh=0.01):
+    """Cut any silence inside a sentence down to MAX_PAUSE (keeps the edges of each gap)."""
+    quiet = np.convolve(np.abs(wav) < thresh, np.ones(int(0.01 * sr)) / int(0.01 * sr), "same") > 0.99
+    out, i, n = [], 0, len(wav)
+    keep = int(MAX_PAUSE * sr)
+    while i < n:
+        if quiet[i]:
+            j = i
+            while j < n and quiet[j]:
+                j += 1
+            if j - i > keep:
+                out.append(wav[i:i + keep // 2]); out.append(wav[j - keep // 2:j])
+            else:
+                out.append(wav[i:j])
+            i = j
+        else:
+            j = i
+            while j < n and not quiet[j]:
+                j += 1
+            out.append(wav[i:j]); i = j
+    return np.concatenate(out) if out else wav
+
+
+def synth_clone(tts, text, path, tries=4):
+    """One pass per scene, so the model keeps the natural flow and breaths between sentences."""
+    import soundfile as sf
+    ref_text = open(REF_TXT, encoding="utf-8").read().strip()
+    tmp = os.path.join(WORK, "_check.wav")
+    # "U-E" makes the model say the letters quickly, without a gap before "Connect"
+    spoken = text.strip().replace("UE Connect", "U-E Connect")
+    best = None
+    for seed in range(tries):
+        wav, sr, _ = tts.infer(REF_WAV, ref_text, spoken, speed=CLONE_SPEED, seed=seed,
+                               show_info=lambda *a, **k: None)
+        sf.write(tmp, wav, sr)
+        heard = tts.transcribe(tmp, language="english")
+        err = word_error(text, heard)
+        if best is None or err < best[0]:
+            best = (err, wav, heard)
+        if err <= 0.06:
+            break
+    err, wav, heard = best
+    flag = "" if err <= 0.06 else "   <-- CHECK"
+    print(f"    [{err:.2f}] {text}" + (f"\n           heard: {heard.strip()}" if err > 0 else "") + flag, flush=True)
+    # trim only the very start and end, with short fades (no hard cuts)
+    nz = np.nonzero(np.abs(wav) > 0.01)[0]
+    if len(nz):
+        wav = wav[max(0, nz[0] - int(0.06 * sr)): nz[-1] + int(0.15 * sr)]
+    wav = shorten_pauses(wav, sr).astype(np.float32)
+    fi, fo = int(0.02 * sr), int(0.08 * sr)
+    wav[:fi] *= np.linspace(0, 1, fi); wav[-fo:] *= np.linspace(1, 0, fo)
+    audio = (np.clip(wav, -1, 1) * 32767).astype(np.int16)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes(audio.tobytes())
+
+
+def room_tone(n, sr, clips, seed=0):
+    """Faint, steady background noise matched to the voice clips' own noise floor, so
+    the gaps between scenes never drop to digital silence (which sounds spliced)."""
+    hop = int(0.02 * sr)
+    levels = []
+    for a, _ in clips:
+        f = a[: len(a) // hop * hop].astype(np.float32).reshape(-1, hop) / 32768
+        levels.extend(np.sqrt((f ** 2).mean(1)))
+    floor = float(np.percentile(levels, 8))
+    level = min(max(floor, 10 ** (-64 / 20)), 10 ** (-52 / 20))
+    rng = np.random.default_rng(seed)
+    spec = np.fft.rfft(rng.standard_normal(n))
+    freqs = np.fft.rfftfreq(n, 1 / sr)
+    shape = 1 / np.sqrt(np.maximum(freqs, 40))       # pink-ish
+    shape[freqs > 7000] *= 0.3                        # soften the hiss
+    noise = np.fft.irfft(spec * shape, n)
+    noise *= level / np.sqrt((noise ** 2).mean())
+    return noise, floor
+
+
 def build_audio():
-    os.makedirs(os.path.join(WORK, "audio"), exist_ok=True)
+    folder = os.path.join(WORK, "audio_clone" if CLONE else "audio")
+    os.makedirs(folder, exist_ok=True)
     voice = None
     clips = []
     for i, s in enumerate(SCENES):
-        key = hashlib.sha1(f"{s['say']}|{LENGTH_SCALE}|{SENT_GAP}".encode()).hexdigest()[:10]
-        path = os.path.join(WORK, "audio", f"{i:02d}_{key}.wav")
+        if CLONE:
+            ref = open(REF_TXT, encoding="utf-8").read() + open(REF_WAV, "rb").read().hex()[:4000]
+            key = hashlib.sha1(f"{s['say']}|{CLONE_SPEED}|{MAX_PAUSE}|v3|{ref}".encode()).hexdigest()[:10]
+        else:
+            key = hashlib.sha1(f"{s['say']}|{LENGTH_SCALE}|{SENT_GAP}".encode()).hexdigest()[:10]
+        path = os.path.join(folder, f"{i:02d}_{key}.wav")
         if not os.path.exists(path):
             if voice is None:
-                from piper import PiperVoice
-                voice = PiperVoice.load(VOICE)
-            synth(voice, s["say"], path)
+                if CLONE:
+                    voice = load_clone()
+                else:
+                    from piper import PiperVoice
+                    voice = PiperVoice.load(VOICE)
+            print(f"  scene {i}:", flush=True)
+            (synth_clone if CLONE else synth)(voice, s["say"], path)
         with wave.open(path) as w:
             sr = w.getframerate()
             clips.append((np.frombuffer(w.readframes(w.getnframes()), np.int16), sr))
@@ -161,6 +294,11 @@ def build_audio():
         seg[start:start + len(a)] = a[: len(seg) - start]
         durs.append(d); track.append(seg)
     full = np.concatenate(track)
+    if CLONE:
+        noise, floor = room_tone(len(full), sr, clips)
+        full = np.clip(full.astype(np.float32) + noise * 32767, -32768, 32767).astype(np.int16)
+        print(f"room tone at {20 * np.log10(np.sqrt((noise ** 2).mean())):.0f} dBFS "
+              f"(voice clips' noise floor {20 * np.log10(max(floor, 1e-9)):.0f} dBFS)")
     path = os.path.join(WORK, "narration.wav")
     with wave.open(path, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
@@ -268,7 +406,7 @@ def scene_base(s, idx_in_task, n_in_task):
         center_text(d, y + 26, COURSE, font(36), LAVENDER)
     elif k == "scenario":
         y = center_text(d, 200, "THE SCENARIO", font(34, "bold"), LAVENDER)
-        y = center_text(d, y + 24, "Meet Jordan", font(104, "bold"))
+        y = center_text(d, y + 24, f"Meet {PERSONA}", font(104, "bold"))
         y = center_text(d, y + 36, "New on campus, wants to play basketball on Friday,\nand does not know anyone yet.",
                         font(46), WHITE, spacing=14)
         boxes = [("TASK 1", "Join an activity and connect"), ("TASK 4", "Post an activity and track who joins")]
@@ -388,15 +526,173 @@ def build_video(durs, audio_path):
     if proc.wait():
         sys.exit("ffmpeg video encode failed")
     print()
+    tmp = os.path.join(WORK, "walkthrough_tmp.mp4")
     cmd = [ff, "-y", "-loglevel", "error", "-i", silent, "-i", audio_path, "-map", "0:v", "-map", "1:a",
            "-c:v", "copy", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000", "-ar", "48000",
-           "-ac", "2", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", OUT]
+           "-ac", "2", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", tmp]
     subprocess.run(cmd, check=True)
+    os.replace(tmp, OUT)          # write next to the work files first, in case OUT is open in a player
     print(f"wrote {OUT} ({os.path.getsize(OUT) / 1e6:.1f} MB), poster {POSTER}")
 
 
+# ---------------------------------------------------------------- recorded narration (--recorded FILE)
+RECORDED = sys.argv[sys.argv.index("--recorded") + 1] if "--recorded" in sys.argv else None
+PERSONA = "Chris" if RECORDED else "Jordan"
+# first words of each scene (from scene 1 on) as spoken in the recording
+ANCHORS = ["meet chris", "he opens", "jordan taps basketball", "after joining", "he taps connect",
+           "he is notified", "the profile now", "now chris wants", "he has a title", "he posts it",
+           "from manage activity", "if plans change", "and if the game", "across both tasks",
+           "thanks for watching"]
+REC_MAX_PAUSE = 0.55          # longer pauses in the recording are shortened to this (s)
+REC_LEAD, REC_TAIL = 0.5, 0.8  # room tone before the first word / after the last word (s)
+
+
+def transcribe_words(wav16k_path, cache):
+    if os.path.exists(cache):
+        return json.load(open(cache))
+    import soundfile as sf
+    import torch
+    from transformers import pipeline
+    a, sr = sf.read(wav16k_path, dtype="float32")
+    pipe = pipeline("automatic-speech-recognition", model="openai/whisper-large-v3-turbo",
+                    torch_dtype=torch.float16, device="cuda" if torch.cuda.is_available() else "cpu")
+    out = pipe({"raw": a, "sampling_rate": sr}, chunk_length_s=30, batch_size=1,
+               return_timestamps="word", generate_kwargs={"language": "english"})
+    words = [dict(w=c["text"].strip(), s=c["timestamp"][0], e=c["timestamp"][1]) for c in out["chunks"]]
+    json.dump(words, open(cache, "w"), indent=0)
+    return words
+
+
+def build_recorded_audio():
+    """Keep the recording continuous (natural flow); only shorten long pauses and cut the
+    picture at the start of each scene's first words."""
+    import soundfile as sf
+    ff = ffmpeg_exe()
+    rec = os.path.join(WORK, "rec")
+    os.makedirs(rec, exist_ok=True)
+    clean = os.path.join(rec, "clean.wav")
+    # light cleanup: rumble filter + gentle FFT denoise (keeps the room sound, just quieter)
+    subprocess.run([ff, "-y", "-loglevel", "error", "-i", RECORDED, "-ac", "1", "-ar", "48000",
+                    "-af", "highpass=f=75,afftdn=nr=10:nf=-50:tn=1", clean], check=True)
+    w16 = os.path.join(rec, "clean16k.wav")
+    subprocess.run([ff, "-y", "-loglevel", "error", "-i", clean, "-ar", "16000", w16], check=True)
+    words = transcribe_words(w16, os.path.join(rec, "words_clean.json"))
+    a, sr = sf.read(clean, dtype="float32")
+
+    # scene starts (original time): find each anchor in order
+    norm = [" ".join(_words(w["w"])) for w in words]
+    starts, k = [], 0
+    for anc in ANCHORS:
+        n = len(anc.split())
+        while k < len(words):
+            if " ".join(x for x in norm[k:k + n] if x).startswith(anc) or \
+               " ".join(_words(" ".join(norm[k:k + n]))) == anc:
+                break
+            k += 1
+        if k >= len(words):
+            sys.exit(f"could not find '{anc}' in the recording")
+        prev_end = words[k - 1]["e"] if k else 0.0
+        st = words[k]["s"]
+        starts.append((prev_end, st))
+        k += 1
+
+    # pauses: 20 ms frames well below speech level
+    hop = int(0.02 * sr)
+    nfr = len(a) // hop
+    e = np.sqrt((a[:nfr * hop].reshape(nfr, hop) ** 2).mean(1))
+    floor = np.percentile(e, 10)
+    quiet = e < max(floor * 3, 10 ** (-48 / 20))
+    first = words[0]["s"]; last = words[-1]["e"]
+    keep = []                                      # kept (start, end) intervals of the original
+    t = max(0.0, first - 0.15)
+    i = int(t / 0.02)
+    end_all = min(len(a) / sr, last + 0.35)
+    while i * 0.02 < end_all:
+        if quiet[i]:
+            j = i
+            while j < nfr and quiet[j]:
+                j += 1
+            if (j - i) * 0.02 > REC_MAX_PAUSE:
+                half = REC_MAX_PAUSE / 2
+                keep.append((t, i * 0.02 + half)); t = j * 0.02 - half
+            i = j
+        else:
+            i += 1
+    keep.append((t, end_all))
+
+    # stumbles: a word said twice in a row ("later later") -> drop the first one
+    same = lambda x, y: x == y or {x, y} <= {"1", "one"}
+    for j in range(len(words) - 1):
+        x, y = " ".join(_words(words[j]["w"])), " ".join(_words(words[j + 1]["w"]))
+        if x and same(x, y) and x not in ("that", "had") and not words[j]["w"].endswith((".", "?", "!", ",")):
+            c0, c1 = words[j]["s"], words[j + 1]["s"]
+            print(f"  removed repeated word '{words[j]['w']}' at {c0:.1f}s")
+            out = []
+            for s0, s1 in keep:
+                if s1 <= c0 or s0 >= c1:
+                    out.append((s0, s1))
+                else:
+                    if s0 < c0: out.append((s0, c0))
+                    if s1 > c1: out.append((c1, s1))
+            keep = out
+
+    def new_time(x):
+        acc = 0.0
+        for s0, s1 in keep:
+            if x <= s1:
+                return acc + max(0.0, x - s0)
+            acc += s1 - s0
+        return acc
+
+    # room tone: the quietest 1 s of the cleaned recording, looped with cross-fades
+    win = int(1.0 * sr)
+    best = min(range(0, len(a) - win, hop * 5), key=lambda p: float((a[p:p + win] ** 2).mean()))
+    tone1 = a[best:best + win].copy()
+
+    def tone(seconds):
+        n = int(seconds * sr); fade = int(0.1 * sr); out = np.zeros(n + fade, np.float32); p = 0
+        ramp = np.linspace(0, 1, fade, dtype=np.float32)
+        while p < n:
+            piece = tone1.copy(); piece[:fade] *= ramp; piece[-fade:] *= ramp[::-1]
+            m = min(len(piece), len(out) - p); out[p:p + m] += piece[:m]; p += len(piece) - fade
+        return out[:n]
+
+    xf = int(0.012 * sr)
+    pieces = [tone(REC_LEAD)]
+    for s0, s1 in keep:
+        seg = a[int(s0 * sr):int(s1 * sr)].copy()
+        if len(seg) > 2 * xf:
+            seg[:xf] *= np.linspace(0, 1, xf); seg[-xf:] *= np.linspace(1, 0, xf)
+            # fill the tiny fade dips with room tone so joins are seamless
+            seg[:xf] += tone1[:xf] * np.linspace(1, 0, xf); seg[-xf:] += tone1[:xf] * np.linspace(0, 1, xf)
+        pieces.append(seg)
+    pieces.append(tone(REC_TAIL))
+    speech = np.concatenate(pieces)
+
+    # cut the picture in the quietest moment just before each scene's first word
+    cuts = []
+    for prev_end, st in starts:
+        lo, hi = new_time(prev_end) + REC_LEAD, new_time(st) + REC_LEAD
+        if hi - lo > 0.1:
+            c = max(lo, hi - 0.25)
+        else:
+            c = hi - 0.05
+        cuts.append(c)
+    frames = [0] + [round(c * FPS) for c in cuts] + [round(len(speech) / sr * FPS)]
+    durs = [(frames[j + 1] - frames[j]) / FPS for j in range(len(frames) - 1)]
+    durs[-1] = max(durs[-1], MIN_DUR["closing"])   # closing card, padded with room tone
+    total = int(round(sum(durs) * sr))
+    track = np.concatenate([speech, tone(total / sr)])[:total]
+    path = os.path.join(WORK, "narration_recorded.wav")
+    sf.write(path, track, sr, subtype="PCM_16")
+    for sc, d in zip(SCENES, durs):
+        print(f"  {sc['kind']:9s} {sc.get('img') or '':10s} {d:5.1f}s")
+    print(f"recorded narration: {len(a) / sr:.1f}s raw -> {len(speech) / sr:.1f}s after pause trims, video {sum(durs):.1f}s")
+    return durs, path
+
+
 if __name__ == "__main__":
-    durs, audio = build_audio()
+    durs, audio = build_recorded_audio() if RECORDED else build_audio()
     with open(os.path.join(WORK, "timings.json"), "w") as f:
         json.dump([{"kind": s["kind"], "img": s.get("img"), "dur": d} for s, d in zip(SCENES, durs)], f, indent=1)
     if "--audio-only" in sys.argv:

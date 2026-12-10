@@ -144,7 +144,7 @@ page("final.html","Final Design",f'''
 <div><h3 style="margin-top:0">Task 4: post an activity and track who joins</h3><div class="figma"><iframe src="https://embed.figma.com/proto/N9TaEZj54U2QSC1QMAVSvg/UE-Connect?node-id=63-1099&starting-point-node-id=63-1099&scaling=contain&hide-ui=1&embed-host=share" title="UE Connect prototype, Task 4" allowfullscreen loading="lazy"></iframe></div></div></div>
 <h2>Scenario walkthrough video</h2>
 <p>Both primary tasks, start to finish: a student joins Basketball Night and connects with the host, then an organizer posts an activity and manages who joins.</p>
-<figure><video controls preload="metadata" poster="assets/walkthrough-poster.jpg" style="width:100%;height:auto;display:block;border-radius:14px;background:#000"><source src="assets/walkthrough.mp4" type="video/mp4">Your browser cannot play this video. <a href="assets/walkthrough.mp4">Download the walkthrough (MP4)</a>.</video><figcaption>Narrated walkthrough of both tasks, 3 minutes 7 seconds.</figcaption></figure>
+<figure><video controls preload="metadata" poster="assets/walkthrough-poster.jpg" style="width:100%;height:auto;display:block;border-radius:14px;background:#000"><source src="assets/walkthrough.mp4" type="video/mp4">Your browser cannot play this video. <a href="assets/walkthrough.mp4">Download the walkthrough (MP4)</a>.</video><figcaption>Narrated walkthrough of both tasks, 3 minutes.</figcaption></figure>
 <h2>Annotated key screens</h2>
 <p>These screens are from the final Figma prototype. Each note says what we decided and why.</p>
 <h3>Task 1: join an activity and connect</h3>
