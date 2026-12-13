@@ -179,7 +179,7 @@ page("reflection.html","Reflection",f'''
 <p>What did not work as well was research breadth. We surveyed 30 students, which gave us direction but not depth, and our round 2 testers were all seniors in technical or analytical majors who all rated both tasks 5 out of 5. High scores from similar people are encouraging but not strong evidence. Freshmen and international students, the people we say we are helping most, were under-represented. We also have a critical-mass risk we could only talk about, not test: an app for finding people is useless when few use it.</p>
 <p>The design changed from three separate concepts to one consistent app, with + Connect on every person, "available spots" instead of "people needed", chat as a button and proper edit and cancel screens. Next we would test with first-year and international students, run a real pilot in one residence hall to see whether activity reaches critical mass, and check the Explore icon, which Azim said looks like Search.</p></div>
 <h2>Individual reflections</h2>
-<div class="note"><b>Team to-do:</b> Ray and Bakhrom still need to add their own reflections below. Delete this box when done.</div>
+<div class="note"><b>Team to-do:</b> Ray still needs to add a reflection below. Delete this box when done.</div>
 <h3>Adilet Sharshekeev</h3>
 <div class="card ref">
 <p><b>Contribution.</b> I was mainly in charge of our usability testing research. I wrote the research plans, conducted most of the sessions, and uploaded the testing videos to YouTube. I also made sure Connect is accessible everywhere in the app, not just in the profile view or only for the host. On top of that, I captured screen recordings and drafted our Figma prototypes from the paper prototypes, and I kept communicating with the team about my progress and what was still left for everyone.</p>
@@ -190,7 +190,14 @@ page("reflection.html","Reflection",f'''
 <h3>Hriddhan (Ray) Gupta</h3>
 <div class="note">Ray: write 300 to 500 words covering (1) your contribution (interest circles, safety features), (2) a moment evidence changed your mind or surprised you, (3) a decision you would change, (4) what you learned about human-centered design, (5) how you will apply it. Replace this box.</div>
 <h3>Bakhrom Nasurullaev</h3>
-<div class="note">Bakhrom: write 300 to 500 words covering (1) your contribution (activity-creation flow, Task 4), (2) a moment evidence changed your mind or surprised you, (3) a decision you would change, (4) what you learned about human-centered design, (5) how you will apply it. Replace this box.</div>
+<div class="card ref">
+<p>Working on UE Connect this semester was a good experience for me because I got to see how an idea can turn into an actual application. As a computer science student, I usually focus more on coding and making sure everything works. But this project showed me that even if an application works perfectly, it doesn't mean people will find it easy to use.</p>
+<p>During the project, I mainly worked on the activity creation flow, helped with the prototype, conducted usability testing, and worked on our final promotional video. I also collected feedback from students to see what they liked and what we could improve.</p>
+<p>One thing that surprised me was the usability testing. Before we started, I thought our application was pretty simple to navigate. Most of the students we tested agreed and said it was easy to use and helpful. However, one student mentioned that the Explore icon looked too similar to the Search icon. I honestly hadn't thought about that before. It was a small detail, but it made me realize that users might notice problems that we don't see because we're already familiar with the application.</p>
+<p>I also found our interviews interesting. Some students said they usually find out about campus events through Instagram, friends, or university emails. This made me think about how useful UE Connect could be, especially for students who want to participate in activities but don't always know what's happening around campus.</p>
+<p>If I could do something differently, I would probably start testing our designs earlier. We spent a lot of time working on the prototype, and I think getting feedback sooner would have helped us make better decisions before putting too much time into certain features.</p>
+<p>Another part I enjoyed was making our promotional video. We wanted to show how the application could actually help students instead of just showing its features. We created a story about two students who were preparing for exams and used UE Connect to find each other for a study session. I think showing a real-life example made the purpose of our project easier to understand.</p>
+<p>Overall, I learned that building a good application is not only about the technical side. You also have to think about the people who will use it. In my future projects, I want to spend more time getting feedback from users instead of assuming that something is easy just because it makes sense to me.</p></div>
 ''')
 
 # ---------- TEAM ----------
@@ -202,8 +209,8 @@ page("team.html","Team",f'''
 <div class="grid g3">
 {member("RG","Hriddhan (Ray) Gupta","Interest circles and safety","Designed the interest circles and the safety and privacy features that are in the final design, and took part in research, testing and the final prototype.")}
 {member("AS","Adilet Sharshekeev","Usability testing and Figma prototyping","Planned and ran most of the usability tests, uploaded the testing videos, made sure Connect is reachable from every screen, drafted the Figma prototypes from our paper prototypes, and kept the team in sync on progress. Also designed the Home and Explore structure and people search.","adilet.jpg")}
-{member("BN","Bakhrom Nasurullaev","Activity creation","Designed the activity-creation flow (Task 4), and took part in research, testing and the final prototype.")}</div>
-<div class="note" style="margin-top:14px"><b>Team to-do:</b> Ray and Bakhrom: send a photo, confirm your role text, and add any optional links (LinkedIn, GitHub).</div>
+{member("BN","Bakhrom Nasurullaev","Activity creation","Designed the activity-creation flow (Task 4), helped build the prototype, ran usability tests and collected student feedback, and made the final promotional video.","Bakhrom.png")}</div>
+<div class="note" style="margin-top:14px"><b>Team to-do:</b> Ray: send a photo, confirm your role text, and add any optional links (LinkedIn, GitHub).</div>
 <h2>AI use statement</h2>
 <div class="card"><p>We used Claude, an AI assistant from Anthropic, to help prepare this portfolio website and some earlier course material. In this portfolio it helped us organize our milestone documents into a story, draft page text and build the site's HTML and styling. It also helped us tidy captions and check the structure against the assignment.</p>
 <p>The research, survey, sketches, paper and Figma prototypes, usability tests and all findings are our own work and come from our real milestone submissions. We reviewed and edited the AI-assisted text and we are responsible for everything on this site.</p>
