@@ -17,7 +17,9 @@ Recorded version (--recorded FILE), used for the final video: a team member read
 script in one take; it is transcribed with Whisper, kept continuous for natural flow,
 lightly denoised, long pauses and repeated words are trimmed, and the picture cuts to
 each screen just before its first words (ANCHORS).
-    video_work/clone_venv/Scripts/python scripts/make_video.py --recorded video_work/rec/original.ogg
+    video_work/venv/Scripts/python -m pip install soundfile   (plus the packages above)
+    video_work/venv/Scripts/python scripts/make_video.py --recorded video_work/rec/original.ogg
+(the Whisper transcript is cached in video_work/rec/words_clean.json; without it, transformers + torch are needed)
 
 Each scene's narration is synthesized separately, and the scene is
 held on screen for exactly as long as its narration (plus short pauses).
